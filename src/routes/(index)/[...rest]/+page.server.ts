@@ -16,6 +16,11 @@ export const load: PageServerLoad = async (rest) => {
         const page = extractPage(rest.params.rest);
 
         const data = await loadPosts(page);
+
+        if (!data?.res?.data?.length) {
+          throw error(404, 'Resource not found');
+        }
+
         return appendToData(checkData(data), {
           slug,
           pageTitle: `${config.siteName} | Page ${page}`,

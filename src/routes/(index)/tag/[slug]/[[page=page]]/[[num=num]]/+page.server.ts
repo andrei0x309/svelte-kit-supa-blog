@@ -26,6 +26,10 @@ export const load: PageServerLoad = async (req) => {
 
   const dataPosts = await loadPostsByTag(tag.id, page);
 
+  if (!dataPosts?.res?.data?.length) {
+    throw error(404, 'Resource not found');
+  }
+
   return appendToData(checkData(dataPosts), {
     pageTitle: `Tag  ${tag.name ? tag.name : ''}${pageInTitle} | ${config.siteName}`,
     pageDescription: `Articles from tag ${tag?.name ? tag.name : ''} ${tag?.description}`,

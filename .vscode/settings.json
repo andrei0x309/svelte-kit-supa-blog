@@ -1,8 +1,22 @@
 {
   "deno.lint": true,
   "deno.enablePaths": ["/src/deno-db", "/src/lib/deno", "/src/routes/api/index/email/+server.ts", "/edge-functions"],
-  "editor.codeActionsOnSave": {
-    "source.fixAll.biome": "always"
+  "editor.formatOnSave": true,
+  "editor.formatOnSaveMode": "file",
+  "[svelte]": {
+    "editor.defaultFormatter": "svelte.svelte-vscode",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.biome": "explicit",
+      "source.organizeImports.biome": "explicit"
+    }
+  },
+  "[javascript][typescript][javascriptreact][typescriptreact][json][jsonc][css][tailwindcss]": {
+    "editor.defaultFormatter": "biomejs.biome",
+    "editor.codeActionsOnSave": {
+      "source.fixAll.biome": "explicit",
+      "source.organizeImports.biome": "explicit"
+    }
   },
   "files.associations": {
     "*.css": "tailwindcss"

@@ -78,6 +78,8 @@ export const articleSettings = {
   }
 };
 
+export const socialUsername = 'andrei0x309'
+
 // Use empty string if you don't want to include a social link
 export const schemaSocials = {
   facebook: '',
