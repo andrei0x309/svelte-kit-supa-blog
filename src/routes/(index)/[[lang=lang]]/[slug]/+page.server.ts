@@ -9,11 +9,15 @@ import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (data) => {
   let slug;
+  let langSlug = ''
+
   if (data.params?.lang) {
     slug = data.params.lang + '/' + data.params.slug;
+    langSlug = data.params.lang;
   } else {
     slug = data.params.slug;
   }
+
   if (slug.endsWith('/')) slug = slug.slice(0, -1);
 
   if (isSupportedLang(slug)) {
@@ -21,11 +25,16 @@ export const load: PageServerLoad = async (data) => {
 
     const data = await loadPosts(page, config.indexPostsPerPage, `*`, false, slug);
 
+    if (!data?.res?.data?.length) {
+      throw error(404, 'Resource not found');
+    }
+
     return appendToData(checkData(data), {
       slug,
       pageTitle: `${config.siteName} | Page ${page}`,
       pageDescription: `${config.siteIndexDescription} | Page ${page}`,
       isPostList: true,
+      langSlug,
       schemaContent: getIndexSchema()
     });
   }
@@ -36,7 +45,7 @@ export const load: PageServerLoad = async (data) => {
     throw error(404, 'Resource not found');
   }
 
-  const fallBackDescription =  post?.res?.seo_description || post?.res?.content || 'Desciption is missing | blog.flashsoft.eu';
+  const fallBackDescription = post?.res?.seo_description || post?.res?.content || 'Desciption is missing | blog.flashsoft.eu';
   return appendToData(checkData(post), {
     pageTitle: post?.res?.title ?? 'Blog | flashsoft.eu',
     pageDescription: sanitizeMetaDescription(post?.res?.seo_description || fallBackDescription),

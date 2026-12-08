@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.3.2 - 2026-12-08
+
+- refactor theme to reduce code
+- created common components ArticleListing, DocumentHead, Pagination
+
 ## v0.3.1 - 2026-11-14
 
 - updated some dependencies including sveltekit to 3.2.x

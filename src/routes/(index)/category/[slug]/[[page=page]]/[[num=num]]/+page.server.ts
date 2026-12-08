@@ -22,6 +22,10 @@ export const load: PageServerLoad = async (req) => {
   }
   const dataPosts = await loadPostsByCat(cat.id, page);
 
+  if (!dataPosts?.res?.data?.length) {
+    throw error(404, 'Resource not found');
+  }
+
   const pageText = page > 1 ? `| Page ${page}` : '';
   const description = cat.description ? `| ${cat.description}` : '';
 
